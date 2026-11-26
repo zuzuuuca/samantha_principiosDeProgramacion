@@ -1,0 +1,68 @@
+Tarea 6.
+
+(3 puntos)
+1. Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
+
+def AgregarSiNoExiste(lista,elemento):
+    if elemento not in lista:
+        lista.append(elemento)
+    else:
+        print(f"El elemto '{elemento}' ya existe, no se agrego")
+    return lista
+
+mi_lista = [1, 2, 3]
+AgregarSiNoExiste(mi_lista, 4)
+print(mi_lista)
+
+AgregarSiNoExiste(mi_lista, 2)
+print(mi_lista)
+
+SALIDA = 
+1, 2, 3, 4
+El elemento '2' ya existe, no se agrego
+
+def AgregaOSobrescribe(llaves, valores, nueva_llave, nuevo_valor):
+    if nueva_llave in llaves:
+       posicion = 
+llaves.index(nueva_llave)
+        valores[posicion] =
+nuevo_valor
+    else:
+        llaves.append(nueva_llave)
+        valores.append(nuevo_valor)
+
+llaves = ["uno, "dos"]
+valores = [1, 2}
+AgregarOSobrescribir(llaves, valores, "tres", 3)
+AgregarOSobrescribir(llaves, valores, "dos", 2)
+print(llaves)
+print(valores)
+
+SALIDA =
+
+['uno', 'dos', 'tres']
+[1, 2, 3]
+
+
+
+
+
+
+
+(4 puntos)
+2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
+d = {'uno':1, 'dos':2, 'tercero':3}
+Utilizando las listas debe poder responder
+"la llave uno, tiene valor 1"
+Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
+
+
+
+
+
+
+
+
+
+(3 puntos)
+3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
