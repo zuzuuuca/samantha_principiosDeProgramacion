@@ -45,10 +45,6 @@ SALIDA =
 
 
 
-
-
-
-
 (4 puntos)
 2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
 d = {'uno':1, 'dos':2, 'tercero':3}
@@ -56,13 +52,43 @@ Utilizando las listas debe poder responder
 "la llave uno, tiene valor 1"
 Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
 
-
-
-
-
-
+>>> def BuscarEnDiccionario(llaves, valores, llave_buscada):
+...     if llave_buscada in llaves:
+...         posicion = llaves.index(llave_buscada)
+...         valor_encontrado = valores[posicion]
+...         return f"La llave {llave_buscada}, tiene valor {valor_encontrado}"
+...     else:
+...         return "Esa llave no existe en el diccionario."
+...         
+>>> lista_llaves = ['uno', 'dos', 'tercero']
+>>> lista_valores = [1, 2, 3]
+>>> print(BuscarEnDiccionario(lista_llaves, lista_valores, "uno"))
+La llave uno, tiene valor 1
+>>> print(BuscarEnDiccionario(lista_llaves, lista_valores, "cuatro"))
+Esa llave no existe en el diccionario.
 
 
 
 (3 puntos)
 3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
+
+def traducir_proteinas(secuencia):
+...     codigo_genetico = {"AUG": "metionina", "UUU": "Fenilalanina", "UUC": "F\
+enilalanina", "UAA": "*", "UAG": "*", "UGA": "*"}
+...     proteina = ""
+...     if len(secuencia) % 3 != 0:
+...         print("Advertencia: La secuencia no es multiplo de 3. Ignoran las l\
+etras restantes.")
+...     for i in range(0, len(secuencia), 3):
+...         codon = secuencia[i:i+3]
+...         if codon in codigo_genetico:
+...                     proteina += codigo_genetico[codon] + "-"
+...                     if codigo_genetico[codon] == "*":
+...                         break
+...         else:
+...             proteina += "desconocido-"
+...     return proteina.strip("-")
+...     
+>>> mi_secuencia = "AUGUUUUAA"
+>>> print(traducir_proteinas(mi_secuencia))
+metionina-Fenilalanina-*
