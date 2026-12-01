@@ -1,0 +1,151 @@
+# Reporte preliminar: análisis del experimento de maíz y agave
+
+## 1. Objetivo y alcance
+
+El proyecto busca evaluar cómo las concentraciones de suelo donante y de frass de mosca soldado negra se relacionan con el crecimiento y desarrollo de las plantas, y si los tratamientos ayudan a mejorar las condiciones del cultivo.
+
+Este reporte resume la información visible en el archivo de datos (/home/agrogen/Downloads/Experimentos_Maiz_Agave.xlsx) y las gráficas generadas hasta ahora. Los resultados son descriptivos: aún no se han realizado pruebas estadísticas para determinar si las diferencias entre tratamientos son significativas.
+
+## 2. Diseño experimental registrado
+
+La hoja de tratamientos contiene 84 combinaciones para maíz y 84 para agave, con seis posiciones de réplica identificadas como R1–R6. Las hojas de crecimiento, SPAD y cosecha que revisamos corresponden a 504 plantas de maíz. Aunque hay tratamientos de agave, este libro no incluye hojas equivalentes con sus mediciones de crecimiento.
+
+Los factores registrados son:
+
+- Suelo donante: 0, 2.5, 5, 10, 20 y 100 %.
+- Frass: control, húmedo, seco y autoclavado.
+- Concentración de frass: control a 0 % y tratamientos de 1, 2, 5, 10, 20 y 100 %.
+
+La mayoría de las combinaciones cruza concentraciones de suelo donante de 0–20 % con tipos y concentraciones de frass. Hay dos casos especiales que deben tratarse con cuidado:
+
+- El suelo donante al 100 % aparece solo con frass control.
+- El frass al 100 % aparece con suelo donante al 0 %.
+
+Por tanto, esos tratamientos no se comparan directamente con todas las demás combinaciones.
+
+## 3. Contenido de las hojas
+
+| Hoja | Información principal |
+|---|---|
+| Agroecología | Lista administrativa de integrantes y equipos. Contiene datos personales que no se reproducen aquí. |
+| Meta | Definición del método extendido para medir altura y referencias bibliográficas. |
+| 01_Tratamientos | Especies, concentraciones, cantidades de mezcla y ubicación de plantas. |
+| 02_Suelos | Recetas de mezclas de suelo para concentraciones de 0 a 20 %, calculadas para un total aproximado de 10 kg. |
+| 03_Maiz_Growth | Fechas y mediciones M1–M6 de altura, hojas collar y código fungi. |
+| 04_Maiz_Development_SPAD | Fechas de etapas V1–V6, lecturas SPAD de hojas 2 y 3, y notas. |
+| 05_Maiz_Harvest | Columnas preparadas para medidas finales de hojas, raíces y biomasa. |
+
+## 4. Mediciones de crecimiento disponibles
+
+Las rondas M1–M5 están separadas aproximadamente por una semana. La altura promedio de todas las plantas con dato aumenta con las rondas:
+
+| Ronda | Altura media | Plantas con dato |
+|---|---:|---:|
+| M1 | 4.53 cm | 438 |
+| M2 | 16.43 cm | 463 |
+| M3 | 23.88 cm | 461 |
+| M4 | 27.33 cm | 463 |
+| M5 | 31.85 cm | 463 |
+
+El promedio de hojas collar pasa de 0 en M1 a 3 en M5. Estos promedios reúnen tratamientos distintos; no indican por sí solos cuál tratamiento produjo mayor crecimiento.
+
+M6 tiene fecha anotada para el 3 de diciembre de 2026, pero sus mediciones están vacías. Las variables finales de cosecha también están vacías; las fechas anotadas para cosecha parecen posteriores al corte del archivo.
+
+## 5. Comparaciones descriptivas por concentración
+
+### Altura en M5 y suelo donante
+
+Al promediar sobre los tratamientos de frass, las alturas medias de M5 fueron:
+
+| Suelo donante | Altura media M5 | Plantas con dato |
+|---:|---:|---:|
+| 0 % | 32.56 cm | 94 |
+| 2.5 % | 34.19 cm | 90 |
+| 5 % | 31.64 cm | 91 |
+| 10 % | 29.25 cm | 93 |
+| 20 % | 32.29 cm | 89 |
+| 100 % | 22.43 cm | 6 |
+
+No se observa una tendencia clara entre 0 y 20 %. El grupo de 100 % es únicamente un tratamiento control de referencia, con solo seis plantas, por lo que no es directamente comparable.
+
+### Altura en M5 y frass
+
+Al promediar sobre suelo donante de 0–20 %:
+
+- Frass húmedo: las medias se mantienen aproximadamente entre 20.9 y 23.7 cm para 1–20 %.
+- Frass seco: aumentan descriptivamente de 28.3 cm al 1 % a 47.6 cm al 20 %.
+- Frass autoclavado: aumentan descriptivamente de 22.7 cm al 1 % a 47.2 cm al 20 %.
+
+Esto sugiere diferencias que merece la pena analizar con mayor rigor, pero no demuestra que las diferencias sean estadísticamente significativas. Las combinaciones de frass al 100 % no tienen altura M5 registrada.
+
+## 6. Variables no físicas y de desarrollo
+
+### SPAD
+
+Hay 459 promedios SPAD de la hoja 2. El promedio general es 7.8, la mediana 6.2 y el rango va de 1.7 a 27.8. Las cinco lecturas individuales de la hoja 2 parecen concordar con su promedio, considerando redondeo. La hoja 3 tiene fechas, pero no lecturas.
+
+Las medias SPAD descriptivas por frass seco y autoclavado aumentan con la concentración hasta 20 %; para frass húmedo, el cambio es menor. Conviene confirmar el modelo del medidor y la escala antes de interpretar esos valores.
+
+### Desarrollo por etapas
+
+Al contar únicamente las 504 filas de plantas, hay fechas registradas para:
+
+| Etapa | Plantas con fecha | Porcentaje |
+|---|---:|---:|
+| V1 | 459 | 91.1 % |
+| V2 | 459 | 91.1 % |
+| V3 | 435 | 86.3 % |
+| V4 | 141 | 28.0 % |
+| V5 | 0 | 0 % |
+| V6 | 0 | 0 % |
+
+Nota de depuración: una lectura inicial de la hoja completa mostraba dos valores en V5 y V6. Esos valores estaban en filas resumen llamadas Percentage y Current, no en filas de plantas. Por eso no deben contarse como mediciones individuales.
+
+### Código fungi
+
+Las columnas M1–M5 tienen valores 0 o 1 para las 504 plantas. La proporción de registros con código 1 baja de 85.9 % en M1 a 62.5 % en M5. El Excel no define qué significan esos códigos; por lo tanto, no se puede interpretar esa tendencia como un aumento o disminución confirmada de moho u hongos.
+
+## 7. Observaciones e incidencias registradas
+
+Las notas contienen 27 registros de plantas con observaciones. La nota de daño durante la medición aparece en dos hojas, pero corresponde al mismo registro y se cuenta una sola vez:
+
+- 21 registros vinculados con una fuga que añadió mucha agua a una charola.
+- Dos plantas descritas como “dying”.
+- Una de aspecto “weird looking”.
+- Una marcada como “fall down”.
+- Una anotada como “Morada”.
+- Una dañada durante las mediciones.
+
+Son observaciones de interés, pero ninguna identifica por sí sola una plaga o enfermedad confirmada. La incidencia de exceso de agua podría influir en las mediciones de las plantas afectadas.
+
+## 8. Datos que conviene revisar
+
+Antes de realizar comparaciones estadísticas, conviene verificar:
+
+- Alturas que disminuyen mucho entre rondas. Por ejemplo, R1-2-F7 pasa de 52 cm en M4 a 3.6 cm en M5; R3-2-E7 pasa de 46 cm en M3 a 5 cm en M4. También hay un descenso de 28.5 a 17.4 cm en R4-1-A2.
+- Una contradicción de emergencia: 41 plantas tienen VE_date = N; 40 no tienen alturas M1–M5, pero R3-2-E5 tiene 30.9 cm en M3.
+- Alturas casi nulas en M1: el mínimo es 0.01 cm. Hay que confirmar unidad, criterio y captura.
+- Significado de fungi 0/1 y escala del medidor SPAD.
+- Las filas resumen Percentage y Current en la hoja de desarrollo: conservarlas aparte de las filas de plantas.
+
+## 9. Información que no aparece en el archivo
+
+No encontramos mediciones directas de malezas, plagas identificadas, pH o nutrientes del suelo, humedad del suelo, temperatura, humedad ambiental o riego. Por tanto, el archivo actual no permite evaluar directamente la supresión de hierbas ni atribuir resultados a cambios químicos o ambientales del suelo.
+
+## 10. Gráficas generadas
+
+- Altura M5 por concentración de suelo donante y frass (concentraciones_maiz_m5.png)
+- Indicadores no físicos y etapas de desarrollo (caracteristicas_no_fisicas_maiz.png)
+- Distribución de SPAD y cambios del código fungi por factor (factores_no_fisicos_por_planta.png)
+- Observaciones e incidencias anotadas (incidencias_observadas_maiz.png)
+
+## 11. Recomendación para el análisis siguiente
+
+Conviene organizar los datos en formato largo, una fila por planta y ronda, y vincularlos con su tratamiento mediante el identificador. Para crecimiento semanal, el análisis debe reconocer que M1–M5 son mediciones repetidas de las mismas plantas y considerar la réplica experimental. Las combinaciones especiales de 100 % deben analizarse aparte o identificarse claramente.
+
+También conviene tratar la emergencia como un resultado propio, verificar los registros extremos y marcar las 21 plantas asociadas con la fuga. Cuando se completen M6 y la cosecha, se podrán añadir biomasa, raíces y área foliar para evaluar mejor el resultado final del proyecto.
+
+conclusion personal:
+
+
+
