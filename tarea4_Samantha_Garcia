@@ -14,7 +14,7 @@ MiEsDigito("abcd") == False # probamos si funciona con puras letras
 MiEsDigito("123a") == False # probamos si hay números y letras
 MiEsDigito("12a4") == False # probamos que la letra esté a la mitad de los números
 
-def MiEsdigito(texto):
+def MiEsDigito(texto):
     return texto.isdigit()
 
 print(MiEsDigito("1234"))
