@@ -1,0 +1,94 @@
+import os
+
+codigo_genetico = {'ATA':'I', 'ATC':'I', 'ATT':'I', 'ATG':'M', 'ACA':'T', 'ACC':'T', 'ACG':'T', 'ACT':'T',
+    'AAC':'N', 'AAT':'N', 'AAA':'K', 'AAG':'K', 'AGC':'S', 'AGT':'S', 'AGA':'R', 'AGG':'R',
+    'CTA':'L', 'CTC':'L', 'CTG':'L', 'CTT':'L', 'CCA':'P', 'CCC':'P', 'CCG':'P', 'CCT':'P',
+    'CAC':'H', 'CAT':'H', 'CAA':'Q', 'CAG':'Q', 'CGA':'R', 'CGC':'R', 'CGG':'R', 'CGT':'R',
+    'GTA':'V', 'GTC':'V', 'GTG':'V', 'GTT':'V', 'GCA':'A', 'GCC':'A', 'GCG':'A', 'GCT':'A',
+    'GAC':'D', 'GAT':'D', 'GAA':'E', 'GAG':'E', 'GGA':'G', 'GGC':'G', 'GGG':'G', 'GGT':'G',
+    'TCA':'S', 'TCC':'S', 'TCG':'S', 'TCT':'S', 'TTC':'F', 'TTT':'F', 'TTA':'L', 'TTG':'L',
+    'TAC':'Y', 'TAT':'Y', 'TAA':'', 'TAG':'', 'TGC':'C', 'TGT':'C', 'TGA':'*', 'TGG':'W',}
+    
+
+def buscar_proteinas(secuencia_adn, nombre_gen):
+    proteinas_encontradas = []
+    for marco in range(3):
+        i = marco
+        while i < len(secuencia_adn) - 2:
+            codon = secuencia_adn[i:i+3]
+            if codon == 'ATG':
+                inicio_proteina = i
+                traduccion = ""
+                j = i
+                terminado = False
+                while j < len(secuencia_adn) - 2:
+                    codon_actual = secuencia_adn[j:j+3]
+                    if codon_actual in codigo_genetico:
+                        aa = codigo_genetico[codon_actual]
+                        if aa == '*':
+                            terminado = True
+                            break
+                        traduccion += aa
+                    else:
+                        break
+                    j += 3
+                if terminado:
+                    tamaño_nucleotidos = (j + 3) - inicio_proteina
+                    if 30 <= tamaño_nucleotidos <= 90:
+                        proteinas_encontradas.append({
+                            "nombre": f"{nombre_gen}prot{len(proteinas_encontradas)+1}", 
+                            "secuencia_aa": traduccion
+                        })
+                i = j 
+            else:
+                i += 3
+    return proteinas_encontradas
+
+def main():
+    with open("secuencia_prueba.fasta", "w") as f_test:
+        f_test.write(">secuencia_ganadora\nATGAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTTAAAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTAAACCCGGGTTTTAATTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGAAAAAAAAAAAAAAAAAAAAACCCCCCCCCCCCCCCCCCCCCATTTGAAACAGA\n")
+    archivos = ["secuencia_prueba.fasta"]
+    
+    if not archivos:
+        print("ERROR: No se encontró ningún archivo .fasta o .txt en esta carpeta.")
+        return
+        
+    archivo_entrada = archivos[0] # Toma el primer archivo que encuentre
+    print(f"Leyendo el archivo: {archivo_entrada}")
+    
+    secuencias = {}
+    nombre_actual = ""
+    secuencia_actual = ""
+    
+    with open(archivo_entrada, 'r') as f:
+        for linea in f:
+            linea = linea.strip()
+            if linea.startswith(">"):
+                if nombre_actual:
+                    secuencias[nombre_actual] = secuencia_actual
+                nombre_actual = linea[1:]
+                secuencia_actual = ""
+            else:
+                secuencia_actual += linea
+        if nombre_actual:
+            secuencias[nombre_actual] = secuencia_actual
+
+    todas_las_proteinas = []
+    for nombre, adn in secuencias.items():
+        proteinas = buscar_proteinas(adn, nombre)
+        todas_las_proteinas.extend(proteinas)
+        
+    print(f"Se encontraron {len(todas_las_proteinas)} proteínas válidas.")
+    
+    with open("proteinas_resultado.fasta", 'w') as f_out:
+        for prot in todas_las_proteinas:
+            f_out.write(f">{prot['nombre']}\n{prot['secuencia_aa']}\n")
+            
+    print("Resultados guardados en 'proteinas_resultado.fasta'")
+
+if __name__ == "__main__":
+    main()
+(base) agrogen@agrogen:~/Downloads/MTOR_datasets$ /usr/bin/python3 /home/agrogen/Downloads/MTOR_datasets/proyecto.py/final.py
+Leyendo el archivo: secuencia_prueba.fasta
+Se encontraron 0 proteínas válidas.
+Resultados guardados en 'proteinas_resultado.fasta'
