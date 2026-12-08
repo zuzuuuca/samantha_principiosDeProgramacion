@@ -1,0 +1,69 @@
+import re
+codigo_genetico = {'ATA':'I', 'ATC':'I', 'ATT':'I', 'ATG':'M', 'ACA':'T', 'ACC':'T', 'ACG':'T', 'ACT':'T', 'AAC':'N', 'AAT':'N', 'AAA':'K', 'AAG':'K', 'AGC':'S', 'AGT':'S', 'AGA':'R', 'AGG':'R',
+    'CTA':'L', 'CTC':'L', 'CTG':'L', 'CTT':'L', 'CCA':'P', 'CCC':'P', 'CCG':'P', 'CCT':'P', 'CAC':'H', 'CAT':'H', 'CAA':'Q', 'CAG':'Q', 'CGA':'R', 'CGC':'R', 'CGG':'R', 'CGT':'R', 'GTA':'V', 'GTC':'V', 'GTG':'V', 'GTT':'V',
+    'GCA':'A', 'GCC':'A', 'GCG':'A', 'GCT':'A', 'GAC':'D', 'GAT':'D', 'GAA':'E', 'GAG':'E', 'GGA':'G', 'GGC':'G', 'GGG':'G', 'GGT':'G', 'TCA':'S', 'TCC':'S', 'TCG':'S', 'TCT':'S',
+    'TTC':'F', 'TTT':'F', 'TTA':'L', 'TTG':'L', 'TAC':'Y', 'TAT':'Y', 'TAA':'', 'TAG':'', 'TGC':'C', 'TGT':'C', 'TGA':'*', 'TGG':'W',}
+codones_stop = ['TAA', 'TAG', 'TGA']
+codon_inicio = 'ATG'
+def lee_fasta(archivo):
+    secuencias = {}
+    nombre_actu = ""
+    secuencia_actu = ""
+
+    with open(archivo, 'r') as f:
+        for linea in f:
+            linea = linea.strip()
+            if linea.startswith(">"):
+                if nombre_actual: secuencias[nombre_actu] = secuencia_actu
+                nombre_actu = linea[1:]
+                secuencia_actu = ""
+            else:
+                secuencia_actual += linea
+        if nombre_actu: secuencias[nombre_actu] = secuencia_actu
+    return secuencias
+def busca_proteinas(secuencia_adn, nombre_gen):
+    proteinas_encontradas = []
+    for marco in range(3):
+        i = marco
+        while 1 < len(secuencia_adn) - 2:
+            codon = secuencia_adn[i:i+3]
+            if codon == codon_inicio:
+                inicio_proteina = i
+                traduccion = ""
+                j = i
+                terminado = False 
+                while j < len(secuencia_adn) - 2:
+                    codon_actual = secuencia_adn[j:j+3]
+                    if codon_actual in codigo_genetico:
+                        aa = codigo_genetico[codon_actual]
+                        if aa == '*': terminado = True
+                        break
+                    traduccion += aa
+                else:
+                    break
+                j += 3
+                if terminado: tamaño_nucleoti = (j + 3) - inicio_proteina
+                if 30 <= tamaño_nucleoti <= 90: proteinas_encontradas.append({"nombre": f"{nombre_gen}_proteina_{len(proteinas_encontradas)+1}", "secuencia_aa": traduccion, "inicio": inicio_proteina, "fin": j + 3})
+                i = j
+            else:
+                i += 3
+                return proteinas_encontradas
+            def main():
+                archivo_entrada = "secuencia.fasta"
+                archivo_salida = "proteinas_resultado.fasta"
+                try:
+                    secuencias = lee_fasta(archivo_entrada)
+                    todas_proteinas = []
+                    for nombre, adn in secuencias.items():
+                        proteinas = busca_proteinas(adn, nombre)
+                        todas_proteinas.extend(proteinas)
+                    print(f"se encontraron{len(todas_proteinas)} proteinas validas")
+                    with open(archivo_salida, 'w') as f_out:
+                        for prot in todas_proteinas:
+                            f_out.write(f"{prot['nombre']} | inicio: {prot['inicio']} | fin: {prot['fin']}\n")
+                            f_out.write(f"{prot['secuencia_aa']}\n")
+                    print(f"resultado guardado exitosamente en '{archivo_salida}'")
+                except FileNotFoundError:
+                    print(f"error: no se encontro archivo '{archivo_entrada}'. asegurate de que existe.")
+            if __name__ == "__main__":
+                main()
